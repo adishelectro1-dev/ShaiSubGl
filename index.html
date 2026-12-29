@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شای ساب | مرجع فیلم و سریال</title>
+    <!-- فونت وزیرمتن برای زیبایی متن‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* پس‌زمینه گرادینت نئونی بنفش و آبی آسمانی */
+        .bg-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.25) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 191, 255, 0.25) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* منوی ناوبری */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00bfff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00bfff;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        /* بخش هیرو (معرفی اصلی) */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #00bfff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00bfff, #8a2be2);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 191, 255, 0.6);
+        }
+
+        /* بخش محتوا */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-right: 4px solid #00bfff;
+            padding-right: 15px;
+            font-weight: 700;
+        }
+
+        /* گرید فیلم و سریال (کارت‌های شیشه‌ای) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s ease;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00bfff;
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .card-genre {
+            font-size: 14px;
+            color: #00bfff;
+            margin-bottom: 12px;
+        }
+
+        /* بخش معرفی بازیگران */
+        .actors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .actor-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+        }
+
+        .actor-card:hover {
+            border-color: #8a2be2;
+            transform: translateY(-5px);
+        }
+
+        .actor-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #00bfff;
+        }
+
+        .actor-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(11, 15, 25, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- منوی سایت -->
+    <header>
+        <div class="logo">شای ساب | Shai Sub</div>
+        <nav>
+            <ul>
+                <li><a href="#">صفحه اصلی</a></li>
+                <li><a href="#movies">فیلم و سریال</a></li>
+                <li><a href="#actors">معرفی بازیگران</a></li>
+                <li><a href="https://t.me/your_telegram_channel" target="_blank">تلگرام ما</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بخش اصلی معرفی -->
+    <section class="hero">
+        <h1>به دنیای فیلم و سریال  <span>شای ساب</span> خوش آمدید</h1>
+        <p>بهترین مرجع دانلود فیلم، سریال و ساب‌تیتل با بالاترین کیفیت و سریع‌ترین آپدیت‌ها در کانال تلگرام ما.</p>
+        <a href="https://t.me/your_telegram_channel" target="_blank" class="btn">ورود به کانال تلگرام</a>
+    </section>
+
+    <!-- بخش فیلم و سریال (پوسترهای قابل کلیک به تلگرام) -->
+    <div class="container" id="movies">
+        <h2 class="section-title">فیلم و سریال‌های برتر</h2>
+        <div class="grid">
+            <!-- کارت اول -->
+            <a href="https://t.me/your_telegram_channel" target="_blank" class="card">
+                <img src="oxy.jpg" alt="پستر فیلم">
+                <div class="card-body">
+                    <div class="card-title">Oxytoxin(2026)</div>
+                    <div class="card-genre"> عاشقانه /درام</div>
+                    <p style="font-size: 13px; color: #aaa;">برای دریافت زیرنویس و فایل کلیک کنید...</p>
+                </div>
+            </a>
+
+            <!-- کارت دوم -->
+            <a href="https://t.me/your_telegram_channel" target="_blank" class="card">
+                <img src="pluto.jpg" alt="پستر فیلم">
+                <div class="card-body">
+                    <div class="card-title">Pluto</div>
+                    <div class="card-genre">درام / عاشقانه</div>
+                    <p style="font-size: 13px; color: #aaa;">برای دریافت زیرنویس و فایل کلیک کنید...</p>
+                </div>
+            </a>
+
+            <!-- کارت سوم -->
+            <a href="https://t.me/your_telegram_channel" target="_blank" class="card">
+                <img src="her.jpg" alt="پستر فیلم">
+                <div class="card-body">
+                    <div class="card-title">HeartCode</div>
+                    <div class="card-genre">اکشن / درام</div>
+                    <p style="font-size: 13px; color: #aaa;">برای دریافت زیرنویس و فایل کلیک کنید...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- بخش معرفی بازیگران -->
+    <div class="container" id="actors">
+        <h2 class="section-title">معرفی کاپل های محبوب</h2>
+        <div class="actors-grid">
+            <div class="actor-card">
+                <img src="namtanfil,.jpg" alt="بازیگر">
+                <div class="actor-name">NAMTAN FILM</div>
+                <p style="font-size: 12px; color: #888; margin-top: 5px;">بازیگر سریال پلوتو  </p>
+            </div>
+            <div class="actor-card">
+                <img src="emibonnie.jpg" alt="بازیگر">
+                <div class="actor-name">EMI BONNIE</div>
+                <p style="font-size: 12px; color: #888; margin-top: 5px;"> بازیگر سریال ما</p>
+            </div>
+            <div class="actor-card">
+                <img src="milk.jpeg" alt="بازیگر">
+                <div class="actor-name">Milk Love</div>
+                <p style="font-size: 12px; color: #888; margin-top: 5px;">بازیگر  سریال 23.5</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer>
+        <p>تمامی حقوق برای سایت **شای ساب (Shai Sub)** محفوظ است. طراحی شده با عشق 💜💙</p>
+    </footer>
+
+</body>
+</html>
